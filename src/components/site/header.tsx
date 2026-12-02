@@ -34,7 +34,7 @@ function useScrolled(threshold = 8) {
 // from 640px up.
 const panelCls = cn(
   "fixed top-[72px] left-1/2 z-90 max-h-[calc(100vh-96px)] -translate-x-1/2 animate-sheet-in overflow-y-auto rounded-[6px] border border-stone-200 bg-white shadow-panel",
-  "sm:absolute sm:top-[46px] sm:right-auto sm:left-0 sm:z-50 xl:right-0 xl:left-auto sm:max-h-none sm:translate-x-0 sm:overflow-hidden",
+  "sm:absolute sm:top-[46px] sm:right-0 sm:left-auto sm:z-50 sm:max-h-none sm:translate-x-0 sm:overflow-hidden",
 );
 
 function isActive(href: string, pathname: string) {
@@ -64,12 +64,12 @@ export function SiteHeader() {
         scrolled ? "border-transparent bg-brand shadow-[0_10px_30px_-18px_rgba(0,0,0,.6)]" : "border-transparent bg-transparent",
       )}
     >
-      {/* The header runs wider than the page content (see w-header in globals.css). The logo is centred;
-          desktop: links left, icons + Book right. Smaller screens: cart + account left, Book + menu right. */}
+      {/* The header runs wider than the page content (see w-header in globals.css). Logo far left; desktop links
+          centred; Book, cart, account and the menu grouped at the right. */}
       <div className="relative mx-auto flex min-h-[80px] w-header items-center gap-[clamp(6px,1.5vw,24px)] mportrait:min-h-[68px]">
         <Link
           href="/"
-          className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-[9px] text-stone-900 transition-colors hover:text-stone-900 group-data-[over=true]/hdr:text-stone-50"
+          className="flex flex-none items-center gap-[9px] text-stone-900 transition-colors hover:text-stone-900 group-data-[over=true]/hdr:text-stone-50"
         >
           <Image
             src={SITE.logo}
@@ -81,7 +81,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden flex-nowrap gap-1 xl:flex 2xl:gap-1.5" aria-label="Main">
+        <nav className="mx-auto hidden flex-nowrap gap-1 xl:flex 2xl:gap-1.5" aria-label="Main">
           {NAV_ITEMS.map((n) => {
             const on = isActive(n.href, pathname);
             return (
@@ -102,11 +102,6 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex flex-none items-center gap-[clamp(2px,1.5vw,10px)] xl:ml-auto">
-          <CartMenu />
-          <AccountMenu />
-        </div>
-
         <div className="ml-auto flex flex-none items-center gap-[clamp(2px,1.5vw,10px)] xl:ml-0">
           <Link
             href="/stays"
@@ -114,6 +109,8 @@ export function SiteHeader() {
           >
             Book A Stay
           </Link>
+          <CartMenu />
+          <AccountMenu />
           <Drawer />
         </div>
       </div>
