@@ -24,8 +24,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1400px] gap-x-10 gap-y-12 px-[clamp(16px,4vw,24px)] pt-[clamp(56px,8vw,96px)] pb-12 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1.2fr_1.2fr] mportrait:text-center">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 text-stone-50 hover:text-stone-50">
-            <Image src={SITE.logo} alt="" width={113} height={34} className="h-[30px] w-auto object-contain" />
-            <span className="font-display text-[30px] font-medium">{SITE.wordmark}</span>
+            <Image src={SITE.logo} alt={SITE.name} width={193} height={110} className="h-[110px] w-auto object-contain" />
           </Link>
           <p className="mt-4 max-w-[34ch] text-[14.5px] leading-[1.7] text-stone-50/70 mportrait:mx-auto">{SITE.tagline}</p>
           {socials.length > 0 && (

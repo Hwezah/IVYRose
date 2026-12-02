@@ -7,8 +7,11 @@ export const SITE = {
   name: "Ivyrose Luxury Apartments",
   // Shown in the header and footer. Usually the same as `name`.
   wordmark: "Ivyrose",
-  // The house-key mark (wide), drawn in the brand gold. Rendered white over photos.
+  // The full logo (mark, IVYROSE and LUXURY APARTMENTS), exactly as in the brand PDF, in the brand gold.
+  // Rendered white over photos.
   logo: "/brand/logo.svg",
+  // The house-key mark on its own, for very small spots.
+  mark: "/brand/mark.svg",
   tagline: "Luxury apartments on Kololo Drive Hill — refined, private and minutes from the heart of Kampala.",
 
   // Home page hero: one short line, it's set very large.

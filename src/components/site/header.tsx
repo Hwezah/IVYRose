@@ -73,15 +73,12 @@ export function SiteHeader() {
         >
           <Image
             src={SITE.logo}
-            alt=""
-            width={100}
-            height={30}
-            className="h-[26px] w-auto object-contain group-data-[over=true]/hdr:brightness-0 group-data-[over=true]/hdr:invert mportrait:h-[20px]"
+            alt={SITE.name}
+            width={108}
+            height={62}
+            className="h-[60px] w-auto object-contain group-data-[over=true]/hdr:brightness-0 group-data-[over=true]/hdr:invert mportrait:h-[50px]"
             priority
           />
-          <span className="font-display whitespace-nowrap text-[clamp(20px,2.4vw,28px)] tracking-[-.01em] font-medium mportrait:text-[clamp(17px,4.6vw,20px)]">
-            {SITE.wordmark}
-          </span>
         </Link>
 
         <nav className="hidden flex-nowrap gap-1 xl:flex 2xl:gap-1.5" aria-label="Main">
@@ -188,7 +185,7 @@ function AccountMenu() {
                 <Image src="https://images.pexels.com/photos/6143348/pexels-photo-6143348.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" fill sizes="400px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-stone-900/60 via-stone-900/10 to-stone-900/25" />
                 <div className="absolute top-3 right-3.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-stone-50/90">
-                  <Image src={SITE.logo} alt="" width={53} height={16} className="h-3.5 w-auto object-contain brightness-0 invert" />
+                  <Image src={SITE.mark} alt="" width={53} height={16} className="h-3.5 w-auto object-contain brightness-0 invert" />
                   Guest
                 </div>
               </div>
@@ -466,8 +463,7 @@ function Drawer() {
             {/* Top row: logo at the left, close button at the right. The mark is rendered white on the photo. */}
             <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 px-[clamp(16px,4vw,28px)] pt-[clamp(14px,3vw,24px)]">
               <Link href="/" onClick={closePanels} className="flex min-w-0 items-center gap-2.5 text-stone-50 hover:text-stone-50">
-                <Image src={SITE.logo} alt="" width={80} height={24} className="h-6 w-auto flex-none object-contain brightness-0 invert" />
-                <span className="font-display truncate text-[22px] font-medium">{SITE.wordmark}</span>
+                <Image src={SITE.logo} alt={SITE.name} width={98} height={56} className="h-14 w-auto flex-none object-contain brightness-0 invert" />
               </Link>
               <button
                 type="button"

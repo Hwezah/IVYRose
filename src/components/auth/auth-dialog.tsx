@@ -196,8 +196,7 @@ export function AuthDialog({
         onOpenAutoFocus={(e) => mode === "check-email" && e.preventDefault()}>
         <div className="px-[clamp(20px,5vw,28px)] pt-[clamp(22px,5vw,28px)]">
           <div className="flex items-center gap-[9px]">
-            <Image src={SITE.logo} alt="" width={73} height={22} className="h-[20px] w-auto object-contain" />
-            <span className="font-display text-[19px]">{SITE.wordmark}</span>
+            <Image src={SITE.logo} alt={SITE.name} width={84} height={48} className="h-12 w-auto object-contain" />
           </div>
           <DialogHeader className="mt-5">
             <DialogTitle>{copy.title}</DialogTitle>
