@@ -76,7 +76,7 @@ export const SITE = {
     momo: [
       { network: "MTN", number: "+256 764 926931", tel: "+256764926931" },
     ],
-    momoName: "Admin",
+    momoName: "Geofrey Ivy",
     bank: { name: "To confirm", accountName: "Ivyrose Luxury Apartments", accountNumber: "To confirm", branch: "To confirm" },
   },
 
