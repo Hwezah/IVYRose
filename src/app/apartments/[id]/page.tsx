@@ -8,7 +8,7 @@ import { PhotoButton } from "@/components/site/lightbox";
 import { RoomReviews } from "@/components/reviews/room-reviews";
 import { PhotoCarousel } from "@/components/site/photo-carousel";
 import { Container, HostAvatar } from "@/components/site/ui";
-import { APARTMENTS, CONFIG, REVIEWS, fullSpecs, listedAmenities } from "@/lib/data";
+import { APARTMENTS, CONFIG } from "@/lib/data";
 import { SITE } from "@site";
 
 export function generateStaticParams() {
@@ -77,23 +77,53 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
                 <span className="text-stone-500"> / night</span>
               </div>
               <h1 className="font-display mt-1 text-[clamp(36px,4.6vw,56px)] font-medium leading-tight">{a.name}</h1>
-              <p className="mt-5 max-w-[62ch] text-[15.5px] leading-[1.75] text-stone-600">{a.desc}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-stone-600 mportrait:justify-center">
+                <span className="text-brass" aria-hidden="true">
+                  ★
+                </span>
+                <span>
+                  <span className="font-semibold text-stone-900">{a.rating.toFixed(2).replace(/0$/, "")}</span> · {a.reviewCount}{" "}
+                  {a.reviewCount === 1 ? "review" : "reviews"} on Airbnb
+                </span>
+                {a.guestFavourite && (
+                  <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[.12em] text-brass">
+                    Guest Favourite
+                  </span>
+                )}
+              </div>
+              {a.desc.split("\n\n").map((para, i) => (
+                <p key={i} className={`${i ? "mt-4" : "mt-5"} max-w-[62ch] text-[15.5px] leading-[1.75] text-stone-600`}>
+                  {para}
+                </p>
+              ))}
             </div>
+            <a
+              href={a.airbnbUrl}
+              target="_blank"
+              rel="noopener"
+              data-m-btn
+              className="mt-7 flex h-12 w-fit items-center justify-center gap-2.5 border border-stone-900 px-6 text-[14.5px] font-medium text-stone-900 hover:bg-stone-900 hover:text-stone-50"
+            >
+              Book On Airbnb
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
 
-            <Heading>The space</Heading>
+            <Heading>The Space</Heading>
             <Rows
               rows={[
-                ["Area", a.specs.area],
                 ["Guests", a.specs.guests.replace(/\D+/g, "")],
-                ["Bedrooms", a.specs.beds.replace(/\D+/g, "")],
-                ["Bathrooms", a.specs.baths.replace(/\D+/g, "")],
+                ["Bedrooms", a.specs.bedrooms.replace(/\D+/g, "")],
+                ["Beds", a.specs.beds],
+                ["Bathrooms", a.specs.baths.replace(/[^\d.]+/g, "")],
               ]}
             />
 
             <Heading>Amenities</Heading>
             <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
-              {[...fullSpecs(a).map((s) => s.label), ...listedAmenities(a)]
-                .filter((x, i, all) => all.indexOf(x) === i && !Object.values(a.specs).includes(x))
+              {a.amenities
                 .map((x) => (
                   <li key={x} className="border-b border-stone-200 py-3 text-[14.5px] text-stone-700">
                     {x}
@@ -101,26 +131,24 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
                 ))}
             </ul>
 
-            <Heading>Good to know</Heading>
-            <Rows
-              rows={[
-                ["Check-in", h.checkIn],
-                ["Check-out", h.checkOut],
-                ["Pets", h.pets],
-                ["Smoking", h.smoking],
-                ["Children", h.children],
-                ["Parties", h.parties],
-              ]}
-            />
+            <Heading>Good To Know</Heading>
+            <Rows rows={a.rules} />
+            {a.notes.length > 0 && (
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.6] text-stone-600">
+                {a.notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            )}
             <p className="mt-4 text-[13.5px] leading-[1.6] text-stone-500 mportrait:text-center">
               {h.note}{" "}
               <Link href="/policies" className="font-medium text-brand hover:text-brand-hover">
-                Read the policies
+                Read The Policies
               </Link>
             </p>
 
             <Heading>Reviews</Heading>
-            <RoomReviews apartmentId={a.id} apartmentName={a.name} samples={REVIEWS} />
+            <RoomReviews apartmentId={a.id} apartmentName={a.name} samples={a.reviews} />
 
             <div className="mt-10 flex items-center gap-[13px] mportrait:flex-col mportrait:text-center">
               <HostAvatar size={54} />

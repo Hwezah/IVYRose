@@ -40,21 +40,21 @@ export const SITE = {
 
   // The person guests deal with. Their photo is optional (leave it empty to show initials).
   host: {
-    name: "Admin",
-    firstName: "Admin",
+    name: "Mmila Happy",
+    firstName: "Ms Happy",
     role: "Owner & host",
     email: "info@example.com",
     photo: "",
     quote:
-      "We created Ivyrose for guests who expect more from a stay — elegant spaces, quiet comfort and genuine care from the moment you arrive on the hill.",
+      "Celebrating a special occasion? Let us know — we'd love to make it memorable.",
   },
 
   // House details shown on every apartment page under "Good to know".
   house: {
-    checkIn: "From 2:00 pm",
+    checkIn: "From 12:00–2:00 pm",
     checkOut: "By 11:00 am",
-    pets: "On request",
-    smoking: "No",
+    pets: "Allowed in most apartments",
+    smoking: "Depends on the apartment",
     children: "Welcome",
     parties: "No",
     note: "Free cancellation up to 7 days before arrival. See our policies for the full terms.",
@@ -105,7 +105,7 @@ export const SITE = {
     title: "Ivyrose Luxury Apartments · Kololo Drive Hill, Kampala",
     description:
       "Fully furnished luxury apartments on Kololo Drive Hill, Kampala, with self check-in, fast Wi-Fi and a host on call.",
-    ogImage: "https://images.pexels.com/photos/6580396/pexels-photo-6580396.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    ogImage: "/images/apartments/ivyrose-no-10/04.jpg",
   },
 } as const;
 

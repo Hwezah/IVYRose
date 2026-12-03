@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     description,
     siteName: SITE.name,
     type: "website",
-    images: [{ url: SITE.seo.ogImage, width: 1024, height: 768, alt: SITE.name }],
+    images: [{ url: SITE.seo.ogImage, width: 1200, height: 803, alt: SITE.name }],
   },
   twitter: { card: "summary_large_image", title: SITE.name, description, images: [SITE.seo.ogImage] },
 };

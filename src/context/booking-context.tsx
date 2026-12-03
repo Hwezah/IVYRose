@@ -22,6 +22,7 @@ import {
   type Totals,
 } from "@/lib/booking";
 import {
+  APARTMENTS,
   CONFIG,
   SERVICES,
   servicePrice,
@@ -124,7 +125,7 @@ function write(store: Storage, key: string, val: unknown) {
 }
 
 const initialTrip: TripDraft = {
-  apartmentId: "apartment-1",
+  apartmentId: APARTMENTS[0].id,
   checkIn: null,
   checkOut: null,
   guests: 2,

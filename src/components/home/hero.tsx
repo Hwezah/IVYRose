@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 import { SITE } from "@site";
 
 const SLIDES = [
-  { src: "https://images.pexels.com/photos/6580396/pexels-photo-6580396.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: `${SITE.name} living room` },
-  { src: "https://images.pexels.com/photos/6523283/pexels-photo-6523283.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Lounge with sofa and TV" },
-  { src: "https://images.pexels.com/photos/6580416/pexels-photo-6580416.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room with round coffee table" },
-  { src: "https://images.pexels.com/photos/6782569/pexels-photo-6782569.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Kitchen and dining nook" },
-  { src: "https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Open kitchen" },
+  { src: "/images/apartments/ivyrose-no-10/04.jpg", alt: `${SITE.name} rooftop swimming pool over Kampala` },
+  { src: "/images/apartments/poolside-escape/01.jpg", alt: "The Poolside Escape living room" },
+  { src: "/images/apartments/ivyrose-no-10/01.jpg", alt: "Ivyrose No. 10 living room" },
+  { src: "/images/apartments/ivyrose-no-2/01.jpg", alt: "Ivyrose No. 2 living room" },
+  { src: "/images/apartments/family-residence/01.jpg", alt: "The Family Residence living room" },
 ];
 
 const HOLD_MS = 5500;

@@ -23,108 +23,401 @@ export const CONFIG = {
   founderEmail: SITE.host.email,
 } as const;
 
-export type ApartmentId = "apartment-1" | "apartment-2";
+// The eight Ivyrose apartments, all on Kololo Hill Drive. Copy, amenities, house rules, ratings and photos come
+// from each apartment's Airbnb listing (linked as `airbnbUrl`). Nightly prices are the Airbnb rate for a
+// five-night stay in February 2027; update them when rates change.
+export type ApartmentId =
+  | "gym-pool-residence"
+  | "poolside-escape"
+  | "acacia-walk"
+  | "ivyrose-no-10"
+  | "ivyrose-no-2"
+  | "family-residence"
+  | "balcony-view"
+  | "acacia-suite";
 
 export type Photo = { src: string; alt: string };
+export type Sample = { quote: string; who: string };
 
 export type Apartment = {
   id: ApartmentId;
   name: string;
-  kind: string;
+  /** Bedroom count, used by the filter tabs on the home page. */
+  kind: "1 Bedroom" | "2 Bedrooms" | "3 Bedrooms";
   /** One-line description for listing cards. */
   blurb: string;
   loc: string;
   price: number;
   sleeps: string;
   tag: string;
+  /** Full description; paragraphs are separated by a blank line. */
   desc: string;
   amenities: string[];
   images: [string, string, string];
   /** Full album shown in the photo viewer (starts with `images`). */
   gallery: Photo[];
-  specs: { area: string; guests: string; beds: string; baths: string };
+  specs: { guests: string; bedrooms: string; beds: string; baths: string };
+  airbnbUrl: string;
+  rating: number;
+  reviewCount: number;
+  guestFavourite?: boolean;
+  /** "Good to know" rows on the apartment page. */
+  rules: [string, string][];
+  /** Extra house rules from the host, shown under the rows. */
+  notes: string[];
+  /** Guest reviews from Airbnb, shown until reviews left on this site come in. */
+  reviews: Sample[];
 };
 
-const DESC =
-  "Unwind in a beautifully appointed apartment on Kololo Drive Hill, where every piece is chosen for comfort and quiet luxury. Soft hotel-grade bedding, elegant furniture and rich ivy-and-gold accents create a warm, refined atmosphere. High-speed Wi-Fi, a flat-screen TV and air conditioning keep you comfortable, while large windows fill the space with natural light.";
+/** Photos live in /public/images/apartments/<id>/NN.jpg. `[file number, label]`. */
+function album(id: ApartmentId, name: string, photos: [string, string][]): Photo[] {
+  return photos.map(([n, alt]) => ({ src: `/images/apartments/${id}/${n}.jpg`, alt: alt || name }));
+}
 
-const AMENITIES = [
-  "Cooker With Oven",
-  "Cookware",
-  "Room Cooling",
-  "Cable TV",
-  "Heated Water",
-  "Laundry (At A Fee)",
-  "Blender",
-  "Coffee Machine",
-  "Microwave",
-  "In-Room Refrigerator",
-  "Free WiFi",
-  "Air Conditioning",
-  "Secure Parking Space",
-];
+function apartment(
+  a: Omit<Apartment, "images" | "gallery" | "loc" | "tag" | "sleeps"> & { photos: [string, string][] },
+): Apartment {
+  const { photos, ...rest } = a;
+  const gallery = album(a.id, a.name, photos);
+  return {
+    ...rest,
+    gallery,
+    images: [gallery[0].src, gallery[1].src, gallery[2].src],
+    loc: SITE_PLACE,
+    tag: `USD ${a.price}/night`,
+    sleeps: `Sleeps ${a.specs.guests.replace(/\D+/g, "")} · ${a.specs.bedrooms.toLowerCase()}`,
+  };
+}
 
-const SPECS = { area: "560 ft²", guests: "2 Guests", beds: "1 Bed", baths: "1 Bathroom" };
+const NO_LOUD_MUSIC = "Kindly keep noise low and avoid loud music after 8:00 pm, out of respect for neighbours and other residents.";
+const BREAKFAST = "Stay 5+ nights and enjoy a complimentary breakfast for two at Ivory Restaurant on a day of your choice.";
+const PICKUP = "Airport pickup is available for UGX 150,000.";
 
-
-// Shared spaces appear at the end of both apartment albums.
-const SHARED_PHOTOS: Photo[] = [];
-
-// The bedroom photos are deliberately swapped between the apartments.
 export const APARTMENTS: Apartment[] = [
-  {
-    id: "apartment-1",
-    name: "The Ivy Suite",
-    kind: "Ivy Suite",
-    blurb: "Warm wood, a deep sofa and a bright open kitchen — an elegant, unhurried base for two on the hill.",
-    loc: SITE_PLACE,
-    price: 50,
-    sleeps: "Sleeps 2 · 1 bedroom",
-    tag: "USD 50/night",
-    desc: DESC,
-    amenities: AMENITIES,
-    images: ["https://images.pexels.com/photos/6782353/pexels-photo-6782353.jpeg?auto=compress&cs=tinysrgb&w=1600", "https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=1600", "https://images.pexels.com/photos/6782569/pexels-photo-6782569.jpeg?auto=compress&cs=tinysrgb&w=1600"],
-    gallery: [
-      { src: "https://images.pexels.com/photos/6782353/pexels-photo-6782353.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room" },
-      { src: "https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room and kitchen" },
-      { src: "https://images.pexels.com/photos/6782569/pexels-photo-6782569.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Sofa by the kitchen counter" },
-      ...SHARED_PHOTOS,
+  apartment({
+    id: "poolside-escape",
+    name: "The Poolside Escape",
+    kind: "1 Bedroom",
+    blurb: "A peaceful one-bedroom hideaway on Kololo Hill Drive — city views, a pool, a gym and a 5-minute walk to Acacia Mall.",
+    price: 67,
+    desc: [
+      "A peaceful luxury hideaway on Kololo Hill Drive. This cosy, elegant apartment is designed for rest and comfort, with high security and a calm, home-like feel, surrounded by embassies. It's just a 5-minute walk to Acacia Mall, yet quiet enough to truly unwind — and the 10th-floor rooftop gives you 360° views of Kampala.",
+      "A quiet home with all the amenities, good internet and a working space, on the 6th floor with a 24-hour elevator. You have the whole apartment to yourself, and the gym and swimming pool are free to use during your stay. Cleaning is free throughout, and our manager is on site for any assistance.",
+      `${BREAKFAST} ${PICKUP} Celebrating a special occasion? Let us know — we'd love to make it memorable.`,
+    ].join("\n\n"),
+    amenities: [
+      "City Skyline View", "Bathtub", "Washer And Dryer (In Unit)", "43-Inch HDTV With Netflix", "Ethernet Connection",
+      "Gym Equipment", "Pool Table", "Children’s Books And Toys", "High Chair", "Portable Fans", "Fast WiFi",
+      "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Gas Stove", "Oven",
+      "Private Balcony", "Outdoor Furniture", "Sun Loungers", "Free Secure Parking (2 Spaces)",
+      "Swimming Pool, Open 24 Hours", "24-Hour Elevator", "Gym In The Building", "Self Check-In",
     ],
-    specs: SPECS,
-  },
-  {
-    id: "apartment-2",
-    name: "The Rose Suite",
-    kind: "Rose Suite",
-    blurb: "Soft blush neutrals, gold accents and a cosy reading corner — made for slow Kololo mornings.",
-    loc: SITE_PLACE,
-    price: 50,
-    sleeps: "Sleeps 2 · 1 bedroom",
-    tag: "USD 50/night",
-    desc: DESC,
-    amenities: AMENITIES,
-    images: ["https://images.pexels.com/photos/6580396/pexels-photo-6580396.jpeg?auto=compress&cs=tinysrgb&w=1600", "https://images.pexels.com/photos/6580416/pexels-photo-6580416.jpeg?auto=compress&cs=tinysrgb&w=1600", "https://images.pexels.com/photos/6580416/pexels-photo-6580416.jpeg?auto=compress&cs=tinysrgb&w=1600"],
-    gallery: [
-      { src: "https://images.pexels.com/photos/6580396/pexels-photo-6580396.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room" },
-      { src: "https://images.pexels.com/photos/6580416/pexels-photo-6580416.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Couch and round coffee table" },
-      ...SHARED_PHOTOS,
+    specs: { guests: "3 Guests", bedrooms: "1 Bedroom", beds: "1 Queen Bed", baths: "1.5 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/26177497",
+    rating: 4.82,
+    reviewCount: 100,
+    rules: [
+      ["Check-In", "After 1:00 pm, self check-in"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 3"],
+      ["Pets", "Allowed, 1 maximum"],
+      ["Smoking", "Allowed"],
     ],
-    specs: SPECS,
-  },
+    notes: [],
+    reviews: [
+      {
+        quote:
+          "Amazing, stand out place. Ms Happy and Geoffrey made sure my stay was amazing — the check-in was smooth, communication was great and they kept checking in to see all was okay. The views from the apartment are great also.",
+        who: "Harry · October 2026",
+      },
+    ],
+    photos: [
+      ["01", "Living room"], ["02", "Queen bed with quality bedding"], ["03", "Wine glasses"], ["04", "Kitchenette"],
+      ["05", "Full bathroom"], ["06", "Half bathroom"], ["07", "Workspace"], ["08", "Balcony"], ["09", "Washing machine"],
+      ["10", "Pool table in the gym"], ["11", "Exterior"], ["12", "Front door"], ["13", "Living room"], ["14", "Full-length mirror"],
+    ],
+  }),
+  apartment({
+    id: "ivyrose-no-2",
+    name: "Ivyrose No. 2",
+    kind: "2 Bedrooms",
+    blurb: "Wake up to Kampala views and a sparkling pool in this spacious, quiet two-bedroom home with orthopaedic mattresses.",
+    price: 99,
+    desc: [
+      "Wake up to stunning Kampala views and a sparkling pool in this spacious, quiet home. Fully equipped for a comfortable stay, it features orthopaedic mattresses for restful sleep. Just a 5-minute walk to Acacia Mall, enjoy shopping, dining and entertainment nearby. Perfect for business or leisure.",
+      "Two self-contained bedrooms with an extra guest toilet, a fully equipped kitchen, a dining area and a sitting room with a city view from the balcony. Guests have the entire apartment, the gym, the swimming pool and two parking spaces at no extra cost.",
+      PICKUP,
+    ].join("\n\n"),
+    amenities: [
+      "Pool View", "City Skyline View", "Washer And Dryer (In Unit)", "50-Inch TV With Netflix", "Gym Equipment", "Pool Table",
+      "Crib", "High Chair", "Children’s Books And Toys", "Air Conditioning", "Portable Fans", "Fast WiFi",
+      "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Gas Stove", "Oven", "Private Balcony",
+      "Outdoor Furniture", "Sun Loungers", "Free Secure Parking (2 Spaces)", "Swimming Pool", "24-Hour Elevator",
+      "Gym In The Building", "Self Check-In",
+    ],
+    specs: { guests: "5 Guests", bedrooms: "2 Bedrooms", beds: "2 King Beds", baths: "2.5 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/992772718929728730",
+    rating: 4.77,
+    reviewCount: 101,
+    rules: [
+      ["Check-In", "After 2:00 pm, self check-in"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 5"],
+      ["Pets", "Allowed, 1 maximum"],
+      ["Smoking", "Allowed"],
+      ["Parties", "Not allowed"],
+      ["Quiet Hours", "10:00 pm – 6:00 am"],
+    ],
+    notes: ["No very loud music after 10:00 pm.", "Please lock up at check-out."],
+    reviews: [
+      {
+        quote:
+          "Both G and Miss Happy were extremely communicative and easy to reach. I absolutely enjoyed my visit, primarily because of my Airbnb. Everyone who came complimented me on the room and how everything was set up.",
+        who: "Airbnb Guest · October 2026",
+      },
+    ],
+    photos: [
+      ["01", "Living room"], ["02", "Bedroom"], ["03", "Living room"], ["04", "Full kitchen"], ["05", "Microwave"],
+      ["06", "Dining table"], ["07", "Bedroom 2"], ["08", "Full bathroom 1"], ["09", "Full bathroom 2"], ["10", "Table setting"],
+      ["11", "Office"], ["12", "Gym"], ["13", "Washing machine"], ["14", ""],
+    ],
+  }),
+  apartment({
+    id: "ivyrose-no-10",
+    name: "Ivyrose No. 10",
+    kind: "1 Bedroom",
+    blurb: "A stylish one-bedroom with a rich teal sofa, a pool and an on-site gym — your private retreat in the heart of Kololo.",
+    price: 61,
+    desc: [
+      "Wake up in the heart of Kololo at Ivyrose No. 10, where your Kampala stay feels like a private retreat. Start your morning with a coffee in the elegant living space, take a refreshing swim, or fit in a workout at the gym. Step outside into the secure, peaceful surroundings of Kololo, surrounded by embassies and close to Kampala's restaurants, shopping and attractions.",
+      "From the moment you step inside, a warm, thoughtfully designed living space welcomes you. The rich teal sofa is a beautiful focal point, with elegant cushions, carefully selected artwork and soft curtains giving the room a calm, sophisticated feel. The bedroom is a peaceful retreat, with a beautifully finished wooden bed and crisp white bedding.",
+      "When you're ready to unwind, enjoy the complex's swimming pool, or keep up your routine at the on-site gym. Come home to comfort, wake up in a secure and prestigious neighbourhood, and return to a space that feels warm, elegant and inviting.",
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Safe", "Smart TV", "Gym Equipment", "Pool Table", "Children’s Books And Toys", "Air Conditioning",
+      "Smoke Alarm", "Fast WiFi", "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Stove", "Oven",
+      "Private Balcony", "Outdoor Furniture", "Free Secure Parking", "Swimming Pool", "24-Hour Elevator", "Gym In The Building",
+    ],
+    specs: { guests: "4 Guests", bedrooms: "1 Bedroom", beds: "1 Queen Bed", baths: "1 Bathroom" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1787613919855163896",
+    rating: 5,
+    reviewCount: 3,
+    rules: [
+      ["Check-In", "After 2:00 pm"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 4"],
+    ],
+    notes: [],
+    reviews: [
+      {
+        quote:
+          "Amazing hospitality, great location — close to restaurants and Acacia Mall while being in a serene environment, smooth check-in, and a very friendly, communicative host. Ms Happy was great and Geoffrey was very supportive.",
+        who: "Harry · November 2026",
+      },
+    ],
+    photos: [["01", "Living room"], ["02", "Living and dining area"], ["03", "Bedroom"], ["04", "Swimming pool"], ["05", ""]],
+  }),
+  apartment({
+    id: "balcony-view",
+    name: "The Balcony View Apartment",
+    kind: "2 Bedrooms",
+    blurb: "A Guest Favourite: two self-contained bedrooms, a private balcony with sweeping views and a 10th-floor rooftop.",
+    price: 89,
+    guestFavourite: true,
+    desc: [
+      "Stay in the heart of Kololo Hill Drive, just 5 minutes from Acacia Mall, restaurants and cafés. Enjoy a beautiful balcony view and a stunning 10th-floor rooftop with 360° views of Kampala, in a high-security area surrounded by embassies. Fast Wi-Fi, games and full guest support are included.",
+      "A spacious, stylish two-bedroom apartment designed for comfort — perfect for families, groups or business travellers. Both bedrooms are self-contained. The master bedroom has air conditioning and a king-size bed, and the second bedroom a cosy queen-size bed. Cook in the fully equipped modern kitchen, unwind on the private balcony, and enjoy the convenience of an extra guest toilet.",
+      `Guests have the gym, the swimming pool and the 10th-floor rooftop. ${BREAKFAST} ${PICKUP}`,
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Smart TV", "Gym Equipment", "Board Games", "Air Conditioning", "Portable Fans", "Fast WiFi",
+      "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Gas Stove", "Oven", "Private Balcony",
+      "Outdoor Furniture", "Rooftop Access", "Free Secure Parking", "Swimming Pool", "24-Hour Elevator", "Gym In The Building",
+      "Self Check-In",
+    ],
+    specs: { guests: "4 Guests", bedrooms: "2 Bedrooms", beds: "1 King, 1 Queen Bed", baths: "2.5 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1680437085435566640",
+    rating: 4.9,
+    reviewCount: 10,
+    rules: [
+      ["Check-In", "After 2:00 pm, self check-in"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 4"],
+      ["Pets", "Allowed, 1 maximum"],
+      ["Parties", "Not allowed"],
+    ],
+    notes: [NO_LOUD_MUSIC],
+    reviews: [
+      {
+        quote:
+          "Such a beautiful Airbnb where my family and I stayed for 2 weeks and had an amazing time! We especially loved the pool, gym and the location. The host Happy was amazing and helped us with everything we needed — would 100% recommend!",
+        who: "Caitlin · September 2026",
+      },
+      {
+        quote:
+          "This was one of the best Airbnb experiences I have had yet! Happy and her team were incredibly helpful, helped us with everything we needed and always went above and beyond.",
+        who: "Airbnb Guest · September 2026",
+      },
+    ],
+    photos: [["01", "Living room"], ["02", "Master bedroom"], ["04", "Bedroom"], ["05", ""]],
+  }),
+  apartment({
+    id: "acacia-walk",
+    name: "The Acacia Walk Apartment",
+    kind: "2 Bedrooms",
+    blurb: "A stylish two-bedroom five minutes' walk from Acacia Mall, with a king-size master, city views and a balcony.",
+    price: 90,
+    desc: [
+      "Enjoy a stylish two-bedroom apartment in Kololo with breathtaking city views and excellent security. The master bedroom has a king-size bed with charging ports, and the second bedroom a queen-size bed. Fast Wi-Fi, a fully equipped kitchen, a living area, a balcony and a guest toilet — perfect for business travellers, couples, families and long stays.",
+      "Relax on the balcony, cook in the fully equipped kitchen and enjoy the convenience of an extra visitor's toilet. Every detail is designed for comfort, privacy and a memorable stay, hosted by a dedicated Superhost committed to giving you a five-star experience.",
+      BREAKFAST,
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Safe", "Smart TV", "Children’s Books And Toys", "Board Games", "Air Conditioning", "Fast WiFi",
+      "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Stove", "Oven", "Private Balcony",
+      "Outdoor Furniture", "Free Secure Parking", "Swimming Pool", "24-Hour Elevator", "Gym In The Building", "Self Check-In",
+    ],
+    specs: { guests: "4 Guests", bedrooms: "2 Bedrooms", beds: "2 Beds", baths: "2.5 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1460934628372876210",
+    rating: 4.75,
+    reviewCount: 20,
+    rules: [
+      ["Check-In", "After 2:00 pm, self check-in"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 4"],
+      ["Pets", "Allowed, 1 maximum"],
+      ["Parties", "Not allowed"],
+      ["Quiet Hours", "9:00 pm – 7:00 am"],
+    ],
+    notes: [NO_LOUD_MUSIC],
+    reviews: [],
+    photos: [["01", "Master bedroom"], ["02", "King-size bed"], ["03", "Bedroom 2"], ["04", "Living room"], ["05", ""], ["06", ""], ["07", ""]],
+  }),
+  apartment({
+    id: "family-residence",
+    name: "The Family Residence",
+    kind: "3 Bedrooms",
+    blurb: "Our largest home: three bedrooms on the second floor, a pool, views over Kampala and secure parking for four cars.",
+    price: 100,
+    desc: [
+      "A spacious, family-friendly three-bedroom apartment on the 2nd floor. With two bathrooms and three toilets, everyone has space and privacy. Modern amenities and a welcoming feel make it perfect for an unforgettable family getaway.",
+      "Kololo puts Acacia Mall and Kampala's restaurants within easy reach by foot or a short Uber ride. Enjoy the shared pool, the private balcony with outdoor seating, and free secure parking for up to four cars. Building staff are available 24 hours a day to let you in.",
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Safe", "Smart TV", "Gym Equipment", "Children’s Books And Toys", "Air Conditioning", "Smoke Alarm",
+      "Fast WiFi", "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Stove", "Oven",
+      "Private Balcony", "Outdoor Furniture", "Free Secure Parking (4 Spaces)", "Swimming Pool", "24-Hour Elevator",
+      "Gym In The Building", "24-Hour Building Staff",
+    ],
+    specs: { guests: "6 Guests", bedrooms: "3 Bedrooms", beds: "3 Queen Beds", baths: "2.5 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1460934724542351607",
+    rating: 4.92,
+    reviewCount: 12,
+    rules: [
+      ["Check-In", "After 1:00 pm, with building staff"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 6"],
+      ["Pets", "Allowed, 1 maximum"],
+      ["Smoking", "Allowed"],
+      ["Parties", "Not allowed"],
+    ],
+    notes: [NO_LOUD_MUSIC],
+    reviews: [
+      {
+        quote:
+          "5 stars all around! This is a great place to stay with your friends and family. Safe area, beautiful scenery and views. Very cosy home away from home, and Ms. Happy was very responsive. Will definitely stay again!",
+        who: "Fatuma · April 2026",
+      },
+      {
+        quote: "The place is perfect and safe, with a fantastic view of Kampala. The staff have been helpful. I'll definitely come back next time.",
+        who: "Martina · September 2026",
+      },
+      { quote: "Kololo is one of the best districts in Kampala. A nice, big and safe flat in the heart of Kololo.", who: "Oskars · August 2026" },
+    ],
+    photos: [
+      ["01", "Living room"], ["02", "Second bedroom, self-contained"], ["03", "Bedroom 3"], ["04", "Living room"], ["05", "Full kitchen"],
+      ["06", "Dining area"], ["07", "Full bathroom 1"], ["08", "Full bathroom 2"], ["09", "Half bathroom"], ["10", ""],
+      ["11", "Dining table"], ["12", "Bedroom 1"], ["13", "Bedroom 2"], ["14", ""],
+    ],
+  }),
+  apartment({
+    id: "gym-pool-residence",
+    name: "The Gym & Pool Residence",
+    kind: "2 Bedrooms",
+    blurb: "Two self-contained bedrooms on the third floor, a private balcony, and the building's pool and gym on your doorstep.",
+    price: 150,
+    desc: [
+      "A well-appointed home on Kololo Hill Drive, just five minutes from Acacia Mall for shopping and dining. The building has a swimming pool and a fitness centre, and a stunning 360-degree view from the rooftop.",
+      "In a desirable, secure part of Kololo Hill, the apartment is cosy and peaceful — an ideal retreat for you and a loved one. It's on the third floor: two bedrooms, each self-contained, with an extra toilet for visitors. Guests have full access to the parking, the gym and the swimming pool.",
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Smart TV", "Gym Equipment", "Pool Table", "Children’s Books And Toys", "Fast WiFi",
+      "Dedicated Workspace", "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Stove", "Oven", "Private Balcony",
+      "Outdoor Furniture", "Free Secure Parking", "Swimming Pool", "24-Hour Elevator", "Gym In The Building", "Self Check-In",
+    ],
+    specs: { guests: "5 Guests", bedrooms: "2 Bedrooms", beds: "2 Beds", baths: "2 Bathrooms" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1200073051671297092",
+    rating: 4.67,
+    reviewCount: 15,
+    rules: [
+      ["Check-In", "After 1:00 pm, self check-in"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 5"],
+      ["Pets", "Allowed, 1 maximum"],
+    ],
+    notes: [],
+    reviews: [
+      {
+        quote:
+          "If I travel to Uganda again and need to rent an Airbnb, it would definitely be Ms. Happy's. Even if there are cheaper houses around, I prefer Ms. Happy — understanding communication, and a solution whenever you have a problem.",
+        who: "Seyfi · August 2026",
+      },
+    ],
+    photos: [
+      ["01", "Living room"], ["02", "Living room"], ["03", "Dining area"], ["04", "Bedroom 1"], ["05", "Full bathroom 1"],
+      ["06", "Full bathroom 2"], ["08", "Bedroom 2"], ["09", ""], ["10", ""], ["11", ""], ["12", ""], ["13", "Living room"], ["14", "Living room"],
+    ],
+  }),
+  apartment({
+    id: "acacia-suite",
+    name: "The Acacia Suite",
+    kind: "1 Bedroom",
+    blurb: "A bright one-bedroom near Acacia Mall with air conditioning, a pool and a private balcony to unwind on.",
+    price: 65,
+    desc: [
+      "A comfortable one-bedroom apartment near Acacia Mall, with air conditioning, a fully equipped kitchen and a private balcony. Cool off in the pool, then unwind on your balcony.",
+      "You're in the middle of Kampala's rhythm — busy streets, boda-bodas, Rolex stalls and Afrobeats nightlife — yet back in a calm, secure building at the end of the day.",
+    ].join("\n\n"),
+    amenities: [
+      "Washing Machine", "Safe", "Smart TV", "Board Games", "Air Conditioning", "Smoke Alarm", "Fast WiFi", "Dedicated Workspace",
+      "Fully Equipped Kitchen", "Refrigerator", "Microwave", "Gas Stove", "Oven", "Private Balcony", "Outdoor Furniture",
+      "Free Secure Parking", "Swimming Pool", "24-Hour Elevator", "Gym In The Building",
+    ],
+    specs: { guests: "3 Guests", bedrooms: "1 Bedroom", beds: "1 Bed", baths: "1 Bathroom" },
+    airbnbUrl: "https://www.airbnb.com/rooms/1703647393019962879",
+    rating: 4.33,
+    reviewCount: 6,
+    rules: [
+      ["Check-In", "After 12:00 pm"],
+      ["Check-Out", "Before 11:00 am"],
+      ["Guests", "Up to 3"],
+      ["Pets", "Not allowed"],
+      ["Smoking", "Not allowed"],
+      ["Parties", "Not allowed"],
+    ],
+    notes: [],
+    reviews: [],
+    photos: [
+      ["01", "Living room"], ["02", "Kitchenette"], ["03", "Dining area"], ["04", "Dining area"], ["05", "Bedroom"],
+      ["06", "Full bathroom"], ["07", "Laundry area"], ["08", "Exterior"], ["10", ""], ["11", "Living room"], ["12", ""], ["14", ""],
+    ],
+  }),
 ];
 
-/**
- * Photo tour played by the home "Take a tour" block until the video is ready:
- * each apartment's rooms, then the shared spaces once.
- */
-export const TOUR_SLIDES: Photo[] = [
-  ...APARTMENTS.flatMap((a) =>
-    a.gallery
-      .filter((p) => !SHARED_PHOTOS.some((x) => x.src === p.src))
-      .map((p) => ({ src: p.src, alt: `${a.name} · ${p.alt}` })),
-  ),
-  ...SHARED_PHOTOS,
-];
+/** Photo tour played by the home "Take a tour" block until the video is ready: a few rooms from each apartment. */
+export const TOUR_SLIDES: Photo[] = APARTMENTS.flatMap((a) =>
+  a.gallery.slice(0, 3).map((p) => ({ src: p.src, alt: `${a.name} · ${p.alt}` })),
+);
 
 export function getApartment(id: string | null | undefined): Apartment {
   return APARTMENTS.find((a) => a.id === id) ?? APARTMENTS[0];
@@ -132,20 +425,18 @@ export function getApartment(id: string | null | undefined): Apartment {
 
 /** Album behind the home page photo collage. */
 export const HOME_PHOTOS: Photo[] = [
-  { src: "https://images.pexels.com/photos/6782353/pexels-photo-6782353.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: `${SITE.name} living room` },
-  { src: "https://images.pexels.com/photos/6782351/pexels-photo-6782351.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room and kitchen" },
-  { src: "https://images.pexels.com/photos/6580396/pexels-photo-6580396.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Living room" },
-  { src: "https://images.pexels.com/photos/6580416/pexels-photo-6580416.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Couch and round coffee table" },
+  { src: "/images/apartments/ivyrose-no-10/04.jpg", alt: "Rooftop swimming pool over Kampala" },
+  ...APARTMENTS.map((a) => ({ src: a.gallery[0].src, alt: `${a.name} · ${a.gallery[0].alt}` })),
 ];
 
 /** Home page tour video. Drop the file at public/videos/ivyrose-tour.mp4. */
 export const TOUR_VIDEO = {
   src: "/videos/ivyrose-tour.mp4",
-  poster: "https://images.pexels.com/photos/6782353/pexels-photo-6782353.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  poster: "/images/apartments/ivyrose-no-10/04.jpg",
   title: `A Walk Through ${SITE.wordmark}`,
 };
 
-export const FILTERS = ["All Suites", "Ivy Suite", "Rose Suite"] as const;
+export const FILTERS = ["All Apartments", "1 Bedroom", "2 Bedrooms", "3 Bedrooms"] as const;
 
 export const ICONS = {
   area: ["M3.8 3.8h16.4v16.4H3.8z", "m9.6 14.4 4.8-4.8", "M9.6 11.6v2.8h2.8", "M14.4 12.4V9.6h-2.8"],
@@ -190,42 +481,13 @@ export const ICONS = {
 export type IconName = keyof typeof ICONS;
 export type Spec = { label: string; icon: IconName };
 
-/** The three specs overlaid on apartment cards. */
-export function cardSpecs(a: Apartment): Spec[] {
-  return [
-    { label: a.specs.area, icon: "area" },
-    { label: a.specs.guests, icon: "guests" },
-    { label: a.specs.beds, icon: "bed" },
-  ];
-}
-
-/** Full spec row on the detail page: base specs plus amenity-derived extras. */
+/** Spec row on the detail page. */
 export function fullSpecs(a: Apartment): Spec[] {
-  const has = (re: RegExp) => a.amenities.some((x) => re.test(x));
-  const extras: (Spec & { on: boolean })[] = [
-    { on: has(/wifi/i), label: "Fibre WiFi", icon: "wifi" },
-    { on: has(/\bAC\b|air condition/i), label: "Air Conditioning", icon: "ac" },
-    {
-      on: has(/parking|bay/i),
-      label: has(/secure|compound/i) ? "Secure Parking" : "Parking",
-      icon: "parking",
-    },
-    { on: has(/solar|generator|inverter|backup power/i), label: "Power Backup", icon: "solar" },
-    { on: has(/security|gated/i), label: "24-Hour Security", icon: "security" },
-  ];
   return [
-    { label: a.specs.area, icon: "area" as const },
-    { label: a.specs.guests, icon: "guests" as const },
-    { label: a.specs.beds, icon: "bed" as const },
-    { label: a.specs.baths, icon: "bath" as const },
-    ...extras.filter((x) => x.on).map(({ label, icon }) => ({ label, icon })),
+    { label: a.specs.guests, icon: "guests" },
+    { label: a.specs.bedrooms, icon: "bed" },
+    { label: a.specs.baths, icon: "bath" },
   ];
-}
-
-/** Amenities list minus the ones already shown as specs. */
-export function listedAmenities(a: Apartment): string[] {
-  const drop = /wifi|parking|bay|solar|generator|inverter|backup power|security|air condition/i;
-  return a.amenities.filter((x) => !drop.test(x));
 }
 
 export type ServiceCategory = "Services" | "Neighbourhood";
@@ -262,12 +524,12 @@ export const SERVICES: Service[] = [
   },
   {
     cat: "Services",
-    title: "Cleaning Services",
-    meta: "Mid-Stay Clean",
-    body: "A fresh, tidy space throughout your stay, so your room is always comfortable and well-maintained.",
+    title: "Airport Pickup",
+    meta: "Entebbe Airport · On Request",
+    body: "Arrive without the hassle: we'll meet you at Entebbe International Airport and drive you straight to Kololo.",
     price: "",
-    amount: extraFee,
-    image: "https://images.pexels.com/photos/29006838/pexels-photo-29006838.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    amount: 150000 / SITE.pricing.ugxRate,
+    image: "/images/apartments/poolside-escape/11.jpg",
   },
   {
     cat: "Services",
@@ -316,18 +578,17 @@ export const NAV_ITEMS = [
 ] as const;
 
 export const PERKS = [
-  { mark: "01", title: "Hotel-Grade Linens", body: "Percale sheets, six towels per guest, laundered off-site between every stay." },
-  { mark: "02", title: "Stocked Kitchen", body: "Local coffee, tea, sugar, oil and breakfast basics waiting when you arrive." },
-  { mark: "03", title: "Self Check-In", body: "A gate and door code that is yours alone, active from 2pm on arrival day." },
-  { mark: "04", title: "Host On Call", body: "A real person, one text away, from 7am to 10pm every day of your stay." },
+  { mark: "01", title: "Pool, Gym & Rooftop", body: "A swimming pool, an in-building gym and a 10th-floor rooftop with 360° views of Kampala." },
+  { mark: "02", title: "Breakfast On Us", body: "Stay 5+ nights and enjoy a complimentary breakfast for two at Ivory Restaurant." },
+  { mark: "03", title: "Secure & Central", body: "A gated building among Kololo's embassies, a 5-minute walk from Acacia Mall." },
+  { mark: "04", title: "Host On Call", body: "Ms Happy, Geoffrey and the team reply within the hour, every day of your stay." },
 ];
 
-// Sample review: replace with real guest reviews.
+// A guest review from Airbnb, shown large on the home page.
 export const REVIEWS = [
   {
-    quote:
-      "Spotless, quiet and beautifully kept. We slept better here than at home.",
-    who: "Sample Guest · Business Traveller",
+    quote: "Incredible Airbnb — great facilities, great views, a great pool and an even more amazing host team!",
+    who: "Caitlin · The Balcony View Apartment",
   },
 ];
 
@@ -351,10 +612,10 @@ export const FAQS = [
 ];
 
 export const STATS = [
-  { n: String(APARTMENTS.length), label: "Luxury Suites" },
-  { n: "2pm", label: "Self Check-In" },
-  { n: "11am", label: "Easy Check-Out" },
-  { n: "7–10", label: "Host On Call" },
+  { n: String(APARTMENTS.length), label: "Apartments In Kololo" },
+  { n: "4.8", label: "Host Rating On Airbnb" },
+  { n: "260+", label: "Guest Reviews" },
+  { n: "1 hr", label: "Typical Reply Time" },
 ];
 
 export const TIMELINE = [

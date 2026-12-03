@@ -49,7 +49,7 @@ export default function HomePage() {
             </figure>
           ))}
           <div className="mx-auto mt-10 h-px w-16 bg-brass" />
-          <div className="mt-6 text-[13px] uppercase tracking-[.18em] text-stone-500">94% guest satisfaction · 1K+ nights hosted</div>
+          <div className="mt-6 text-[13px] uppercase tracking-[.18em] text-stone-500">4.8 host rating · 260+ guest reviews on Airbnb</div>
         </Container>
       </section>
 

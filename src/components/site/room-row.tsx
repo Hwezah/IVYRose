@@ -13,9 +13,9 @@ import type { Apartment } from "@/lib/data";
 export function RoomRow({ apartment: a, flip = false }: { apartment: Apartment; flip?: boolean }) {
   const { money } = useBooking();
   const figures: [string, string][] = [
-    ["Area", a.specs.area],
-    ["Bedrooms", a.specs.beds.replace(/\D+/g, "")],
+    ["Bedrooms", a.specs.bedrooms.replace(/\D+/g, "")],
     ["Guests", a.specs.guests.replace(/\D+/g, "")],
+    ["Baths", a.specs.baths.replace(/[^\d.]+/g, "")],
   ];
   return (
     <article data-reveal className="grid items-center gap-[clamp(20px,4vw,56px)] md:grid-cols-2">
@@ -36,8 +36,19 @@ export function RoomRow({ apartment: a, flip = false }: { apartment: Apartment; 
       </Link>
       <div data-m-center className="min-w-0">
         <h3 className="font-display text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.05]">{a.name}</h3>
-        <div className="mt-2 text-[15px] tracking-[.22em] text-brass" aria-label="Rated 5 out of 5">
-          ★★★★★
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-stone-600 mportrait:justify-center">
+          <span className="text-brass" aria-hidden="true">
+            ★
+          </span>
+          <span>
+            <span className="font-semibold text-stone-900">{a.rating.toFixed(2).replace(/0$/, "")}</span> · {a.reviewCount}{" "}
+            {a.reviewCount === 1 ? "review" : "reviews"} on Airbnb
+          </span>
+          {a.guestFavourite && (
+            <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[.12em] text-brass">
+              Guest Favourite
+            </span>
+          )}
         </div>
         <p className="mt-5 max-w-[46ch] text-[15.5px] leading-[1.75] text-stone-600">{a.blurb}</p>
         <dl className="mt-6 flex flex-wrap gap-x-9 gap-y-2 text-[14.5px] mportrait:justify-center">
