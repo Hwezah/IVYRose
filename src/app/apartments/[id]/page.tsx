@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BookingCard } from "@/components/booking/booking-card";
+import { AmenityIcon } from "@/components/site/amenity-icon";
 import { PhotoButton } from "@/components/site/lightbox";
 import { RoomReviews } from "@/components/reviews/room-reviews";
 import { PhotoCarousel } from "@/components/site/photo-carousel";
@@ -123,12 +124,12 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
 
             <Heading>Amenities</Heading>
             <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
-              {a.amenities
-                .map((x) => (
-                  <li key={x} className="border-b border-stone-200 py-3 text-[14.5px] text-stone-700">
-                    {x}
-                  </li>
-                ))}
+              {a.amenities.map((x) => (
+                <li key={x} className="flex items-center justify-between gap-4 border-b border-stone-200 py-3 text-[14.5px] text-stone-700">
+                  {x}
+                  <AmenityIcon label={x} className="flex-none text-brass" />
+                </li>
+              ))}
             </ul>
 
             <Heading>Good To Know</Heading>
