@@ -415,7 +415,7 @@ function Drawer() {
         onClick={() => togglePanel("drawer")}
         aria-label={`About ${SITE.name}`}
         aria-expanded={open}
-        className="group/burger ml-[clamp(2px,1vw,8px)] flex h-11 w-12 flex-none items-center justify-center text-stone-700 transition-colors hover:text-brand group-data-[over=true]/hdr:text-stone-50 group-data-[over=true]/hdr:hover:text-brand-soft"
+        className="group/burger ml-[clamp(2px,1vw,8px)] flex h-11 w-12 flex-none items-center justify-end text-stone-700 transition-colors hover:text-brand group-data-[over=true]/hdr:text-stone-50 group-data-[over=true]/hdr:hover:text-brand-soft"
       >
         {/* Three tall lines; they spread apart while the menu is open. */}
         <span
