@@ -61,7 +61,7 @@ export function SiteHeader() {
       className={cn(
         "group/hdr top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         photoTop ? "fixed inset-x-0" : "sticky",
-        scrolled ? "border-transparent bg-brand shadow-[0_10px_30px_-18px_rgba(0,0,0,.6)]" : "border-transparent bg-transparent",
+        scrolled ? "border-transparent bg-[#0C1A18]" : "border-transparent bg-transparent",
       )}
     >
       {/* The header runs wider than the page content (see w-header in globals.css). Logo far left; desktop links

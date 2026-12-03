@@ -31,8 +31,8 @@ export const SITE = {
 
   // Contact. All phone numbers are tap-to-call; WhatsApp goes to `whatsapp` only.
   contact: {
-    phones: ["+25600000000"],
-    whatsapp: "+25600000000",
+    phones: ["+256 764 926931"],
+    whatsapp: "+256 764 926931",
     email: "info@example.com",
     // Shown next to booking, checkout and payment steps.
     reservationsEmail: "info@example.com",
@@ -74,7 +74,7 @@ export const SITE = {
   // Mobile money numbers guests pay into, and the registered name.
   payments: {
     momo: [
-      { network: "MTN", number: "+25600000000", tel: "+25600000000" },
+      { network: "MTN", number: "+256 764 926931", tel: "+256764926931" },
     ],
     momoName: "Admin",
     bank: { name: "To confirm", accountName: "Ivyrose Luxury Apartments", accountNumber: "To confirm", branch: "To confirm" },
