@@ -24,8 +24,8 @@ export const CONFIG = {
 } as const;
 
 // The eight Ivyrose apartments, all on Kololo Hill Drive. Copy, amenities, house rules, ratings and photos come
-// from each apartment's Airbnb listing (linked as `airbnbUrl`). Nightly prices are the Airbnb rate for a
-// five-night stay in February 2027; update them when rates change.
+// from each apartment's Airbnb listing (linked as `airbnbUrl`). Nightly prices are set by bedroom count in
+// `NIGHTLY_USD` below — lower than on Airbnb, as booking direct carries no app fee.
 export type ApartmentId =
   | "gym-pool-residence"
   | "poolside-escape"
@@ -74,17 +74,22 @@ function album(id: ApartmentId, name: string, photos: [string, string][]): Photo
   return photos.map(([n, alt]) => ({ src: `/images/apartments/${id}/${n}.jpg`, alt: alt || name }));
 }
 
+/** Direct-booking rate per night, in USD, by bedroom count. */
+const NIGHTLY_USD: Record<Apartment["kind"], number> = { "1 Bedroom": 55, "2 Bedrooms": 85, "3 Bedrooms": 100 };
+
 function apartment(
-  a: Omit<Apartment, "images" | "gallery" | "loc" | "tag" | "sleeps"> & { photos: [string, string][] },
+  a: Omit<Apartment, "images" | "gallery" | "loc" | "tag" | "sleeps" | "price"> & { photos: [string, string][] },
 ): Apartment {
   const { photos, ...rest } = a;
   const gallery = album(a.id, a.name, photos);
+  const price = NIGHTLY_USD[a.kind];
   return {
     ...rest,
+    price,
     gallery,
     images: [gallery[0].src, gallery[1].src, gallery[2].src],
     loc: SITE_PLACE,
-    tag: `USD ${a.price}/night`,
+    tag: `USD ${price}/night`,
     sleeps: `Sleeps ${a.specs.guests.replace(/\D+/g, "")} · ${a.specs.bedrooms.toLowerCase()}`,
   };
 }
@@ -99,7 +104,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Poolside Escape",
     kind: "1 Bedroom",
     blurb: "A peaceful one-bedroom hideaway on Kololo Hill Drive — city views, a pool, a gym and a 5-minute walk to Acacia Mall.",
-    price: 67,
     desc: [
       "A peaceful luxury hideaway on Kololo Hill Drive. This cosy, elegant apartment is designed for rest and comfort, with high security and a calm, home-like feel, surrounded by embassies. It's just a 5-minute walk to Acacia Mall, yet quiet enough to truly unwind — and the 10th-floor rooftop gives you 360° views of Kampala.",
       "A quiet home with all the amenities, good internet and a working space, on the 6th floor with a 24-hour elevator. You have the whole apartment to yourself, and the gym and swimming pool are free to use during your stay. Cleaning is free throughout, and our manager is on site for any assistance.",
@@ -142,7 +146,6 @@ export const APARTMENTS: Apartment[] = [
     name: "Ivyrose No. 2",
     kind: "2 Bedrooms",
     blurb: "Wake up to Kampala views and a sparkling pool in this spacious, quiet two-bedroom home with orthopaedic mattresses.",
-    price: 99,
     desc: [
       "Wake up to stunning Kampala views and a sparkling pool in this spacious, quiet home. Fully equipped for a comfortable stay, it features orthopaedic mattresses for restful sleep. Just a 5-minute walk to Acacia Mall, enjoy shopping, dining and entertainment nearby. Perfect for business or leisure.",
       "Two self-contained bedrooms with an extra guest toilet, a fully equipped kitchen, a dining area and a sitting room with a city view from the balcony. Guests have the entire apartment, the gym, the swimming pool and two parking spaces at no extra cost.",
@@ -187,7 +190,6 @@ export const APARTMENTS: Apartment[] = [
     name: "Ivyrose No. 10",
     kind: "1 Bedroom",
     blurb: "A stylish one-bedroom with a rich teal sofa, a pool and an on-site gym — your private retreat in the heart of Kololo.",
-    price: 61,
     desc: [
       "Wake up in the heart of Kololo at Ivyrose No. 10, where your Kampala stay feels like a private retreat. Start your morning with a coffee in the elegant living space, take a refreshing swim, or fit in a workout at the gym. Step outside into the secure, peaceful surroundings of Kololo, surrounded by embassies and close to Kampala's restaurants, shopping and attractions.",
       "From the moment you step inside, a warm, thoughtfully designed living space welcomes you. The rich teal sofa is a beautiful focal point, with elegant cushions, carefully selected artwork and soft curtains giving the room a calm, sophisticated feel. The bedroom is a peaceful retreat, with a beautifully finished wooden bed and crisp white bedding.",
@@ -222,7 +224,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Balcony View Apartment",
     kind: "2 Bedrooms",
     blurb: "A Guest Favourite: two self-contained bedrooms, a private balcony with sweeping views and a 10th-floor rooftop.",
-    price: 89,
     guestFavourite: true,
     desc: [
       "Stay in the heart of Kololo Hill Drive, just 5 minutes from Acacia Mall, restaurants and cafés. Enjoy a beautiful balcony view and a stunning 10th-floor rooftop with 360° views of Kampala, in a high-security area surrounded by embassies. Fast Wi-Fi, games and full guest support are included.",
@@ -266,7 +267,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Acacia Walk Apartment",
     kind: "2 Bedrooms",
     blurb: "A stylish two-bedroom five minutes' walk from Acacia Mall, with a king-size master, city views and a balcony.",
-    price: 90,
     desc: [
       "Enjoy a stylish two-bedroom apartment in Kololo with breathtaking city views and excellent security. The master bedroom has a king-size bed with charging ports, and the second bedroom a queen-size bed. Fast Wi-Fi, a fully equipped kitchen, a living area, a balcony and a guest toilet — perfect for business travellers, couples, families and long stays.",
       "Relax on the balcony, cook in the fully equipped kitchen and enjoy the convenience of an extra visitor's toilet. Every detail is designed for comfort, privacy and a memorable stay, hosted by a dedicated Superhost committed to giving you a five-star experience.",
@@ -298,7 +298,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Family Residence",
     kind: "3 Bedrooms",
     blurb: "Our largest home: three bedrooms on the second floor, a pool, views over Kampala and secure parking for four cars.",
-    price: 100,
     desc: [
       "A spacious, family-friendly three-bedroom apartment on the 2nd floor. With two bathrooms and three toilets, everyone has space and privacy. Modern amenities and a welcoming feel make it perfect for an unforgettable family getaway.",
       "Kololo puts Acacia Mall and Kampala's restaurants within easy reach by foot or a short Uber ride. Enjoy the shared pool, the private balcony with outdoor seating, and free secure parking for up to four cars. Building staff are available 24 hours a day to let you in.",
@@ -345,7 +344,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Gym & Pool Residence",
     kind: "2 Bedrooms",
     blurb: "Two self-contained bedrooms on the third floor, a private balcony, and the building's pool and gym on your doorstep.",
-    price: 150,
     desc: [
       "A well-appointed home on Kololo Hill Drive, just five minutes from Acacia Mall for shopping and dining. The building has a swimming pool and a fitness centre, and a stunning 360-degree view from the rooftop.",
       "In a desirable, secure part of Kololo Hill, the apartment is cosy and peaceful — an ideal retreat for you and a loved one. It's on the third floor: two bedrooms, each self-contained, with an extra toilet for visitors. Guests have full access to the parking, the gym and the swimming pool.",
@@ -383,7 +381,6 @@ export const APARTMENTS: Apartment[] = [
     name: "The Acacia Suite",
     kind: "1 Bedroom",
     blurb: "A bright one-bedroom near Acacia Mall with air conditioning, a pool and a private balcony to unwind on.",
-    price: 65,
     desc: [
       "A comfortable one-bedroom apartment near Acacia Mall, with air conditioning, a fully equipped kitchen and a private balcony. Cool off in the pool, then unwind on your balcony.",
       "You're in the middle of Kampala's rhythm — busy streets, boda-bodas, Rolex stalls and Afrobeats nightlife — yet back in a calm, secure building at the end of the day.",
