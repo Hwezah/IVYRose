@@ -32,14 +32,16 @@ export function ContactLines({ className }: { className?: string }) {
   );
 }
 
-/** The host's photo, or their initials on the brand colour when no photo is set (content/site.ts). */
-export function HostAvatar({ size = 40 }: { size?: number }) {
+type Person = { name: string; photo: string };
+
+/** Round photo of a team member (the CEO by default), or their initials when there's no photo yet. */
+export function HostAvatar({ size = 40, person = SITE.host }: { size?: number; person?: Person }) {
   const style = { width: size, height: size };
-  if (SITE.host.photo)
+  if (person.photo)
     return (
-      <Image src={SITE.host.photo} alt={SITE.host.name} width={size} height={size} style={style} className="flex-none rounded-full object-cover object-top" />
+      <Image src={person.photo} alt={person.name} width={size} height={size} style={style} className="flex-none rounded-full object-cover object-top" />
     );
-  const initials = SITE.host.name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+  const initials = person.name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <span
       aria-hidden="true"
@@ -48,6 +50,15 @@ export function HostAvatar({ size = 40 }: { size?: number }) {
     >
       {initials}
     </span>
+  );
+}
+
+/** "Book Direct And Save": shown next to prices, which are lower here than on Airbnb (no app fees). */
+export function BookDirectNote({ className }: { className?: string }) {
+  return (
+    <div className={cn("text-[11.5px] font-semibold uppercase tracking-[.14em] text-brass", className)}>
+      Book Direct And Save · No App Fees
+    </div>
   );
 }
 

@@ -6,9 +6,10 @@ import { notFound } from "next/navigation";
 import { BookingCard } from "@/components/booking/booking-card";
 import { AmenityIcon } from "@/components/site/amenity-icon";
 import { PhotoButton } from "@/components/site/lightbox";
-import { RoomReviews } from "@/components/reviews/room-reviews";
+import { AirbnbReviews, GuestReviews } from "@/components/reviews/room-reviews";
+import { airbnbReviews } from "@/lib/airbnb-reviews";
 import { PhotoCarousel } from "@/components/site/photo-carousel";
-import { Container, HostAvatar } from "@/components/site/ui";
+import { BookDirectNote, Container, HostAvatar } from "@/components/site/ui";
 import { APARTMENTS, CONFIG } from "@/lib/data";
 import { SITE } from "@site";
 
@@ -77,6 +78,7 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
                 <span className="text-[20px] font-semibold">USD {a.price}</span>
                 <span className="text-stone-500"> / night</span>
               </div>
+              <BookDirectNote className="mt-1" />
               <h1 className="font-display mt-1 text-[clamp(36px,4.6vw,56px)] font-medium leading-tight">{a.name}</h1>
               <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-stone-600 mportrait:justify-center">
                 <span className="text-brass" aria-hidden="true">
@@ -84,7 +86,9 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
                 </span>
                 <span>
                   <span className="font-semibold text-stone-900">{a.rating.toFixed(2).replace(/0$/, "")}</span> · {a.reviewCount}{" "}
-                  {a.reviewCount === 1 ? "review" : "reviews"} on Airbnb
+                  <a href="#airbnb-reviews" className="hover:text-brand">
+                    {a.reviewCount === 1 ? "review" : "reviews"} on Airbnb
+                  </a>
                 </span>
                 {a.guestFavourite && (
                   <span className="rounded-full border border-brass/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[.12em] text-brass">
@@ -148,19 +152,34 @@ export default async function ApartmentPage(props: PageProps<"/apartments/[id]">
               </Link>
             </p>
 
-            <Heading>Reviews</Heading>
-            <RoomReviews apartmentId={a.id} apartmentName={a.name} samples={a.reviews} />
-
-            <div className="mt-10 flex items-center gap-[13px] mportrait:flex-col mportrait:text-center">
-              <HostAvatar size={54} />
-              <div>
-                <div className="text-[15px] font-semibold">Hosted by {SITE.host.firstName}</div>
-                <div className="mt-[3px] text-[13.5px] text-stone-500">{SITE.host.role} · replies on WhatsApp</div>
-                <a href={`mailto:${CONFIG.founderEmail}`} className="mt-1 inline-block break-all text-[13.5px] font-medium text-brand hover:text-brand-hover">
-                  {CONFIG.founderEmail}
-                </a>
-              </div>
+            <div id="reviews" className="scroll-mt-[92px]">
+              <Heading>Guest Reviews</Heading>
+              <GuestReviews apartmentId={a.id} />
             </div>
+
+            <div id="airbnb-reviews" className="scroll-mt-[92px]">
+              <Heading>As Reviewed On Airbnb</Heading>
+              <AirbnbReviews reviews={airbnbReviews(a.id)} airbnbUrl={a.airbnbUrl} />
+            </div>
+
+            <Heading>Your Hosts</Heading>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {[SITE.host, SITE.manager].map((p) => (
+                <div key={p.name} className="flex items-center gap-[13px] mportrait:flex-col mportrait:text-center">
+                  <HostAvatar person={p} size={54} />
+                  <div>
+                    <div className="text-[15px] font-semibold">{p.name}</div>
+                    <div className="mt-[3px] text-[13.5px] text-stone-500">
+                      {p.role}
+                      {p === SITE.manager && " · replies on WhatsApp"}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <a href={`mailto:${CONFIG.founderEmail}`} className="mt-4 inline-block break-all text-[13.5px] font-medium text-brand hover:text-brand-hover mportrait:block mportrait:text-center">
+              {CONFIG.founderEmail}
+            </a>
           </div>
 
           <BookingCard apartmentId={a.id} />

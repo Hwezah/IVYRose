@@ -32,7 +32,7 @@ export function PendingClaim() {
     { label: "Amount claimed", value: order.amountLabel },
   ];
   const nudge = whatsappUrl([
-    `Hello ${SITE.host.firstName} — I've paid for booking ${order.ref} (${order.apartment}).`,
+    `Hello ${SITE.manager.firstName} — I've paid for booking ${order.ref} (${order.apartment}).`,
     `Amount: ${order.amountLabel} by ${order.method}${order.phone ? ` from ${order.phone}` : ""}.`,
     `Name: ${order.name}`,
   ]);
@@ -84,8 +84,8 @@ export function PendingClaim() {
           rel="noopener noreferrer"
           className="inline-flex h-11 items-center rounded-md border border-brand bg-white px-[18px] text-sm font-medium text-brand hover:bg-brand-tint"
         >
-          <span className="sm:hidden">WhatsApp {SITE.host.firstName}</span>
-          <span className="hidden sm:inline">Nudge {SITE.host.firstName} On WhatsApp</span>
+          <span className="sm:hidden">WhatsApp {SITE.manager.firstName}</span>
+          <span className="hidden sm:inline">Nudge {SITE.manager.firstName} On WhatsApp</span>
         </a>
         <Link
           href="/trips"

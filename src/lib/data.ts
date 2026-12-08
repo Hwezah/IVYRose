@@ -37,7 +37,6 @@ export type ApartmentId =
   | "acacia-suite";
 
 export type Photo = { src: string; alt: string };
-export type Sample = { quote: string; who: string };
 
 export type Apartment = {
   id: ApartmentId;
@@ -65,8 +64,6 @@ export type Apartment = {
   rules: [string, string][];
   /** Extra house rules from the host, shown under the rows. */
   notes: string[];
-  /** Guest reviews from Airbnb, shown until reviews left on this site come in. */
-  reviews: Sample[];
 };
 
 /** Photos live in /public/images/apartments/<id>/NN.jpg. `[file number, label]`. */
@@ -128,13 +125,6 @@ export const APARTMENTS: Apartment[] = [
       ["Smoking", "Allowed"],
     ],
     notes: [],
-    reviews: [
-      {
-        quote:
-          "Amazing, stand out place. Ms Happy and Geoffrey made sure my stay was amazing — the check-in was smooth, communication was great and they kept checking in to see all was okay. The views from the apartment are great also.",
-        who: "Harry · October 2026",
-      },
-    ],
     photos: [
       ["01", "Living room"], ["02", "Queen bed with quality bedding"], ["03", "Wine glasses"], ["04", "Kitchenette"],
       ["05", "Full bathroom"], ["06", "Half bathroom"], ["07", "Workspace"], ["08", "Balcony"], ["09", "Washing machine"],
@@ -172,13 +162,6 @@ export const APARTMENTS: Apartment[] = [
       ["Quiet Hours", "10:00 pm – 6:00 am"],
     ],
     notes: ["No very loud music after 10:00 pm.", "Please lock up at check-out."],
-    reviews: [
-      {
-        quote:
-          "Both G and Miss Happy were extremely communicative and easy to reach. I absolutely enjoyed my visit, primarily because of my Airbnb. Everyone who came complimented me on the room and how everything was set up.",
-        who: "Airbnb Guest · October 2026",
-      },
-    ],
     photos: [
       ["01", "Living room"], ["02", "Bedroom"], ["03", "Living room"], ["04", "Full kitchen"], ["05", "Microwave"],
       ["06", "Dining table"], ["07", "Bedroom 2"], ["08", "Full bathroom 1"], ["09", "Full bathroom 2"], ["10", "Table setting"],
@@ -210,13 +193,6 @@ export const APARTMENTS: Apartment[] = [
       ["Guests", "Up to 4"],
     ],
     notes: [],
-    reviews: [
-      {
-        quote:
-          "Amazing hospitality, great location — close to restaurants and Acacia Mall while being in a serene environment, smooth check-in, and a very friendly, communicative host. Ms Happy was great and Geoffrey was very supportive.",
-        who: "Harry · November 2026",
-      },
-    ],
     photos: [["01", "Living room"], ["02", "Living and dining area"], ["03", "Bedroom"], ["04", "Swimming pool"], ["05", ""]],
   }),
   apartment({
@@ -248,18 +224,6 @@ export const APARTMENTS: Apartment[] = [
       ["Parties", "Not allowed"],
     ],
     notes: [NO_LOUD_MUSIC],
-    reviews: [
-      {
-        quote:
-          "Such a beautiful Airbnb where my family and I stayed for 2 weeks and had an amazing time! We especially loved the pool, gym and the location. The host Happy was amazing and helped us with everything we needed — would 100% recommend!",
-        who: "Caitlin · September 2026",
-      },
-      {
-        quote:
-          "This was one of the best Airbnb experiences I have had yet! Happy and her team were incredibly helpful, helped us with everything we needed and always went above and beyond.",
-        who: "Airbnb Guest · September 2026",
-      },
-    ],
     photos: [["01", "Living room"], ["02", "Master bedroom"], ["04", "Bedroom"], ["05", ""]],
   }),
   apartment({
@@ -290,7 +254,6 @@ export const APARTMENTS: Apartment[] = [
       ["Quiet Hours", "9:00 pm – 7:00 am"],
     ],
     notes: [NO_LOUD_MUSIC],
-    reviews: [],
     photos: [["01", "Master bedroom"], ["02", "King-size bed"], ["03", "Bedroom 2"], ["04", "Living room"], ["05", ""], ["06", ""], ["07", ""]],
   }),
   apartment({
@@ -321,18 +284,6 @@ export const APARTMENTS: Apartment[] = [
       ["Parties", "Not allowed"],
     ],
     notes: [NO_LOUD_MUSIC],
-    reviews: [
-      {
-        quote:
-          "5 stars all around! This is a great place to stay with your friends and family. Safe area, beautiful scenery and views. Very cosy home away from home, and Ms. Happy was very responsive. Will definitely stay again!",
-        who: "Fatuma · April 2026",
-      },
-      {
-        quote: "The place is perfect and safe, with a fantastic view of Kampala. The staff have been helpful. I'll definitely come back next time.",
-        who: "Martina · September 2026",
-      },
-      { quote: "Kololo is one of the best districts in Kampala. A nice, big and safe flat in the heart of Kololo.", who: "Oskars · August 2026" },
-    ],
     photos: [
       ["01", "Living room"], ["02", "Second bedroom, self-contained"], ["03", "Bedroom 3"], ["04", "Living room"], ["05", "Full kitchen"],
       ["06", "Dining area"], ["07", "Full bathroom 1"], ["08", "Full bathroom 2"], ["09", "Half bathroom"], ["10", ""],
@@ -364,13 +315,6 @@ export const APARTMENTS: Apartment[] = [
       ["Pets", "Allowed, 1 maximum"],
     ],
     notes: [],
-    reviews: [
-      {
-        quote:
-          "If I travel to Uganda again and need to rent an Airbnb, it would definitely be Ms. Happy's. Even if there are cheaper houses around, I prefer Ms. Happy — understanding communication, and a solution whenever you have a problem.",
-        who: "Seyfi · August 2026",
-      },
-    ],
     photos: [
       ["01", "Living room"], ["02", "Living room"], ["03", "Dining area"], ["04", "Bedroom 1"], ["05", "Full bathroom 1"],
       ["06", "Full bathroom 2"], ["08", "Bedroom 2"], ["09", ""], ["10", ""], ["11", ""], ["12", ""], ["13", "Living room"], ["14", "Living room"],
@@ -403,7 +347,6 @@ export const APARTMENTS: Apartment[] = [
       ["Parties", "Not allowed"],
     ],
     notes: [],
-    reviews: [],
     photos: [
       ["01", "Living room"], ["02", "Kitchenette"], ["03", "Dining area"], ["04", "Dining area"], ["05", "Bedroom"],
       ["06", "Full bathroom"], ["07", "Laundry area"], ["08", "Exterior"], ["10", ""], ["11", "Living room"], ["12", ""], ["14", ""],
@@ -567,6 +510,7 @@ export const SERVICE_FILTERS = ["Everything", "Services", "Neighbourhood"] as co
 
 export const NAV_ITEMS = [
   { label: "Rooms", href: "/" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Trips", href: "/trips" },
@@ -578,7 +522,7 @@ export const PERKS = [
   { mark: "01", title: "Pool, Gym & Rooftop", body: "A swimming pool, an in-building gym and a 10th-floor rooftop with 360° views of Kampala." },
   { mark: "02", title: "Breakfast On Us", body: "Stay 5+ nights and enjoy a complimentary breakfast for two at Ivory Restaurant." },
   { mark: "03", title: "Secure & Central", body: "A gated building among Kololo's embassies, a 5-minute walk from Acacia Mall." },
-  { mark: "04", title: "Host On Call", body: "Ms Happy, Geoffrey and the team reply within the hour, every day of your stay." },
+  { mark: "04", title: "Host On Call", body: "Ms Happy, Geofrey and the team reply within the hour, every day of your stay." },
 ];
 
 // A guest review from Airbnb, shown large on the home page.

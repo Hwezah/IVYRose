@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useBooking } from "@/context/booking-context";
+import { BookDirectNote } from "@/components/site/ui";
 import type { Apartment } from "@/lib/data";
 
 /**
@@ -36,6 +37,7 @@ export function RoomRow({ apartment: a, flip = false }: { apartment: Apartment; 
       </Link>
       <div data-m-center className="min-w-0">
         <h3 className="font-display text-[clamp(32px,3.6vw,46px)] font-medium leading-[1.05]">{a.name}</h3>
+        <BookDirectNote className="mt-2" />
         <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-stone-600 mportrait:justify-center">
           <span className="text-brass" aria-hidden="true">
             ★

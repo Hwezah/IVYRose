@@ -18,7 +18,7 @@ export function QuickFacts() {
     { icon: "key", title: "Self check-in", body: `${SITE.house.checkIn}, with your own code` },
     { icon: "wifi", title: "Fast Wi-Fi", body: "Fibre throughout, good for work" },
     { icon: "pin", title: SITE.location.area, body: SITE.location.travel },
-    { icon: "chat", title: "Host on call", body: `${SITE.host.firstName} replies on WhatsApp` },
+    { icon: "chat", title: "Host on call", body: `${SITE.manager.firstName} replies on WhatsApp` },
   ];
   return (
     <Container className="pt-[clamp(36px,5vw,56px)]">

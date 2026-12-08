@@ -20,7 +20,7 @@ export function BookingDone() {
       <main data-m-center className="mx-auto w-full max-w-[720px] px-[clamp(16px,4vw,24px)] pt-[clamp(40px,7vw,72px)] pb-[120px]">
         <h1 className="font-display text-[clamp(29px,5.6vw,44px)] tracking-[-.02em] font-medium">No Confirmed Booking Yet</h1>
         <p className="mt-3 text-base text-stone-600">
-          Bookings paid by Mobile Money or bank transfer show here once {SITE.host.firstName} confirms them. <Link href="/trips">See your trips</Link>
+          Bookings paid by Mobile Money or bank transfer show here once {SITE.manager.firstName} confirms them. <Link href="/trips">See your trips</Link>
         </p>
       </main>
     );
@@ -39,7 +39,7 @@ export function BookingDone() {
         You&apos;re Booked, {order.name.split(" ")[0]}.
       </h1>
       <p className="mt-3 text-[16.5px] leading-[1.6] text-stone-600">
-        Confirmation {order.ref} is on its way to {order.email || "your email"}. {SITE.host.firstName} will message you with check-in
+        Confirmation {order.ref} is on its way to {order.email || "your email"}. {SITE.manager.firstName} will message you with check-in
         details a few days before arrival.
       </p>
       </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -50,6 +51,13 @@ export default function HomePage() {
           ))}
           <div className="mx-auto mt-10 h-px w-16 bg-brass" />
           <div className="mt-6 text-[13px] uppercase tracking-[.18em] text-stone-500">4.8 host rating · 260+ guest reviews on Airbnb</div>
+          <Link
+            href="/reviews"
+            data-m-btn
+            className="mx-auto mt-8 flex h-12 w-fit items-center justify-center border border-stone-900 px-7 text-[13px] font-semibold uppercase tracking-[.16em] text-stone-900 hover:bg-stone-900 hover:text-stone-50"
+          >
+            Read Guest Reviews
+          </Link>
         </Container>
       </section>
 

@@ -253,7 +253,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     };
     saveOrders([order, ...orders].slice(0, 20));
     setLastRef(order.ref);
-    toast("ok", "Booking recorded as pending", `${SITE.host.firstName} verifies the payment, then confirms.`);
+    toast("ok", "Booking recorded as pending", `${SITE.manager.firstName} verifies the payment, then confirms.`);
     return order;
   }, [form, payMethod, momoPhone, apartment, trip, totals.n, amountDue, money, orders, saveOrders, toast]);
 
@@ -277,7 +277,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const cancelOrder = useCallback(
     (ref: string) => {
       saveOrders(orders.map((o) => (o.ref === ref ? { ...o, status: "cancelled" as const } : o)));
-      toast("warn", "Cancellation requested", `${SITE.host.firstName} will confirm any refund in line with the cancellation policy.`);
+      toast("warn", "Cancellation requested", `${SITE.manager.firstName} will confirm any refund in line with the cancellation policy.`);
     },
     [orders, saveOrders, toast],
   );

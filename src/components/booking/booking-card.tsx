@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { PriceRows } from "@/components/booking/price-rows";
 import { Calendar } from "@/components/site/calendar";
 import { WhatsAppIcon } from "@/components/site/icon";
-import { FieldLabel, GuestStepper } from "@/components/site/ui";
+import { BookDirectNote, FieldLabel, GuestStepper } from "@/components/site/ui";
 import { useBooking } from "@/context/booking-context";
 import { useUI } from "@/context/ui-context";
 import { fmtDate, guestsLabel, whatsappUrl } from "@/lib/booking";
@@ -40,7 +40,7 @@ export function BookingCard({ apartmentId }: { apartmentId: ApartmentId }) {
 
   const bookWhatsApp = () => {
     window.open(whatsappUrl(b.whatsappLines()), "_blank", "noopener");
-    toast("ok", "Opening WhatsApp", `Send the message and ${SITE.host.firstName} will confirm ${b.apartment.name}.`);
+    toast("ok", "Opening WhatsApp", `Send the message and ${SITE.manager.firstName} will confirm ${b.apartment.name}.`);
   };
 
   const extras = SERVICES.filter((x) => x.cat === "Services");
@@ -111,6 +111,7 @@ export function BookingCard({ apartmentId }: { apartmentId: ApartmentId }) {
         <WhatsAppIcon />
         Or Book On WhatsApp
       </button>
+      <BookDirectNote className="mt-3 text-center" />
     </div>
   );
 }

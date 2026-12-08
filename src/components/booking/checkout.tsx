@@ -64,7 +64,7 @@ export function Checkout() {
 
   const bookWhatsApp = () => {
     window.open(whatsappUrl(b.whatsappLines()), "_blank", "noopener");
-    toast("ok", "Opening WhatsApp", `Send the message and ${SITE.host.firstName} will confirm ${b.apartment.name}.`);
+    toast("ok", "Opening WhatsApp", `Send the message and ${SITE.manager.firstName} will confirm ${b.apartment.name}.`);
   };
 
   return (
@@ -245,7 +245,7 @@ export function Checkout() {
                     />
                   </Field>
                   <div className="text-[12.5px] leading-[1.55] text-stone-500">
-                    No account needed. Submitting records your booking as <strong>pending</strong> — {SITE.host.firstName} checks the
+                    No account needed. Submitting records your booking as <strong>pending</strong> — {SITE.manager.firstName} checks the
                     Mobile Money account and confirms it, and you get an SMS either way.
                   </div>
                 </div>
@@ -327,7 +327,7 @@ export function Checkout() {
             Request Booking On WhatsApp
           </button>
           <div className="mt-2 text-xs leading-[1.5] text-stone-500">
-            Sends your dates, guests and total straight to {SITE.host.firstName} on WhatsApp ({CONFIG.whatsappDisplay}), who confirms and holds the apartment.
+            Sends your dates, guests and total straight to {SITE.manager.firstName} on WhatsApp ({CONFIG.whatsappDisplay}), who confirms and holds the apartment.
             Or call <Phones className="font-normal" />.
           </div>
           <div className="mt-2 text-xs leading-[1.5] text-stone-500">

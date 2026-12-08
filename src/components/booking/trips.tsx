@@ -66,11 +66,11 @@ export function Trips() {
                           </button>
                           <a
                             className={`${btn} inline-flex items-center text-stone-900 hover:text-stone-900`}
-                            href={whatsappUrl([`Hello ${SITE.host.firstName} — a question about booking ${o.ref} (${o.apartment}).`])}
+                            href={whatsappUrl([`Hello ${SITE.manager.firstName} — a question about booking ${o.ref} (${o.apartment}).`])}
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Message {SITE.host.firstName}
+                            Message {SITE.manager.firstName}
                           </a>
                           <button type="button" className={`${btn} text-red-700 hover:bg-red-50`} onClick={() => cancelOrder(o.ref)}>
                             Cancel
@@ -103,18 +103,18 @@ export function Trips() {
 
           <Card className="flex-[1_1_300px] rounded-[8px] p-[clamp(13px,3.2vw,22px)] md:sticky md:top-[92px]">
             <div className="flex items-center gap-[11px]">
-              <HostAvatar size={40} />
+              <HostAvatar person={SITE.manager} size={40} />
               <div className="min-w-0 flex-1">
-                <div className="whitespace-nowrap text-[14.5px] font-semibold">{SITE.host.firstName} · Host</div>
+                <div className="text-[14.5px] font-semibold">{SITE.manager.firstName} · {SITE.manager.role}</div>
                 <div className="text-[12.5px] text-stone-500">Replies on WhatsApp, 7am–10pm</div>
               </div>
             </div>
             <p className="mt-4 text-sm leading-[1.6] text-stone-600">
-              Questions about check-in, early arrival or extra services? Message {SITE.host.firstName} directly — replies usually come
+              Questions about check-in, early arrival or extra services? Message {SITE.manager.firstName} directly — replies usually come
               within the hour.
             </p>
             <a
-              href={whatsappUrl([`Hello ${SITE.host.firstName} — I have a question about my stay at ${SITE.name}.`])}
+              href={whatsappUrl([`Hello ${SITE.manager.firstName} — I have a question about my stay at ${SITE.name}.`])}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-stone-900 text-[13.5px] text-stone-50 hover:bg-stone-800 hover:text-stone-50"

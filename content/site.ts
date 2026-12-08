@@ -38,15 +38,25 @@ export const SITE = {
     reservationsEmail: "info@example.com",
   },
 
-  // The person guests deal with. Their photo is optional (leave it empty to show initials).
+  // CEO and co-founder: shown on the About page and as a host on each apartment. Photo is optional
+  // (leave it empty to show initials).
   host: {
-    name: "Mmila Happy",
+    name: "Happy Mmila",
     firstName: "Ms Happy",
-    role: "Owner & host",
+    role: "CEO & Co-Founder",
     email: "info@example.com",
     photo: "",
     quote:
       "Celebrating a special occasion? Let us know — we'd love to make it memorable.",
+  },
+
+  // Operations manager: the person guests deal with day to day. Bookings, WhatsApp messages and calls go to
+  // them (the number is `contact.whatsapp`).
+  manager: {
+    name: "Geofrey Ivy",
+    firstName: "Geofrey",
+    role: "Operations Manager",
+    photo: "",
   },
 
   // House details shown on every apartment page under "Good to know".

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { PhotoButton } from "@/components/site/lightbox";
-import { Container, Eyebrow } from "@/components/site/ui";
+import { Container, Eyebrow, HostAvatar } from "@/components/site/ui";
 import { CONFIG, STATS, TIMELINE } from "@/lib/data";
 import { SITE, SITE_PLACE } from "@site";
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
       <Container className="pt-[clamp(28px,5vw,48px)] pb-24">
         <div className="flex flex-wrap items-center gap-[clamp(28px,4vw,56px)]">
           <div data-reveal data-m-center className="min-w-0 flex-[1.15_1_320px]">
-            <Eyebrow>Our Story, From The Host</Eyebrow>
+            <Eyebrow>A Word From Our CEO</Eyebrow>
             <h1 className="font-display mt-3 text-[clamp(28px,5.4vw,58px)] tracking-[-.02em] font-medium">About {SITE.name}</h1>
             <p className="mt-[18px] max-w-[56ch] text-[16.5px] leading-[1.7] text-stone-700">
               “{SITE.host.quote}” — {SITE.host.name}, {SITE.host.role}
@@ -39,6 +39,21 @@ export default function AboutPage() {
           >
             <Image src="/images/apartments/ivyrose-no-10/01.jpg" alt={SITE.name} fill priority sizes="(min-width: 640px) 45vw, 100vw" className="object-cover" />
           </PhotoButton>
+        </div>
+
+        <div className="mt-[clamp(36px,6vw,56px)]">
+          <h2 data-m-center className="font-display text-[clamp(26px,4.6vw,36px)] tracking-[-.015em] font-medium">Meet The Team</h2>
+          <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
+            {[SITE.host, SITE.manager].map((p) => (
+              <div key={p.name} data-reveal className="flex items-center gap-4 rounded-[6px] border border-stone-200 bg-white p-[clamp(16px,3.2vw,24px)]">
+                <HostAvatar person={p} size={72} />
+                <div className="min-w-0">
+                  <div className="font-display text-[22px] font-medium leading-tight">{p.name}</div>
+                  <div className="mt-1 text-[13px] font-semibold uppercase tracking-[.14em] text-brass">{p.role}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
@@ -78,7 +93,7 @@ export default function AboutPage() {
             href="/contact"
             className="flex min-h-12 flex-[1_1_240px] items-center justify-center rounded-md bg-stone-50 px-6 text-[14.5px] font-semibold text-stone-900 hover:bg-stone-200 hover:text-stone-900"
           >
-            Talk To {SITE.host.firstName}
+            Talk To {SITE.manager.firstName}
           </Link>
         </div>
       </Container>

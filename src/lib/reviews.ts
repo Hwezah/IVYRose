@@ -61,6 +61,19 @@ export async function fetchReviews(apartmentId: string): Promise<Review[]> {
   return (data as Review[] | null) ?? [];
 }
 
+/** Approved reviews for every apartment, newest first. */
+export async function fetchAllReviews(): Promise<Review[]> {
+  const sb = getSupabaseBrowser();
+  if (!sb) return readLocal();
+  const { data } = await sb
+    .from("reviews")
+    .select(COLUMNS)
+    .eq("approved", true)
+    .order("created_at", { ascending: false })
+    .limit(100);
+  return (data as Review[] | null) ?? [];
+}
+
 /** Saves a review: for approval in the database, or straight to this browser without one. */
 export async function submitReview(draft: ReviewDraft): Promise<boolean> {
   const sb = getSupabaseBrowser();
