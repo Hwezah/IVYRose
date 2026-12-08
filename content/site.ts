@@ -45,7 +45,8 @@ export const SITE = {
     firstName: "Ms Happy",
     role: "CEO & Co-Founder",
     email: "info@example.com",
-    photo: "",
+    photo: "/images/team/happy-mmila-face.jpg",
+    portrait: "/images/team/happy-mmila.jpg",
     quote:
       "Celebrating a special occasion? Let us know — we'd love to make it memorable.",
   },

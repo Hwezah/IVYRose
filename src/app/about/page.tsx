@@ -34,10 +34,17 @@ export default function AboutPage() {
             </p>
           </div>
           <PhotoButton
-            album={[{ src: "/images/apartments/ivyrose-no-10/01.jpg", alt: `${SITE.name}` }]}
-            className="relative h-[clamp(240px,34vw,440px)] w-full min-w-0 flex-[1_1_300px] overflow-hidden rounded-[8px] bg-stone-100"
+            album={[{ src: SITE.host.portrait, alt: `${SITE.host.name}, ${SITE.host.role}` }]}
+            className="relative aspect-[4/5] w-full max-w-[460px] min-w-0 flex-[1_1_300px] overflow-hidden rounded-[8px] bg-stone-100 mportrait:mx-auto"
           >
-            <Image src="/images/apartments/ivyrose-no-10/01.jpg" alt={SITE.name} fill priority sizes="(min-width: 640px) 45vw, 100vw" className="object-cover" />
+            <Image
+              src={SITE.host.portrait}
+              alt={`${SITE.host.name}, ${SITE.host.role}`}
+              fill
+              priority
+              sizes="(min-width: 640px) 460px, 100vw"
+              className="object-cover object-top"
+            />
           </PhotoButton>
         </div>
 
